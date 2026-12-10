@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source "../../../packages/ui/src";
+@source not "../public/assets";
 @import "@pydemia/ui/styles.css";
 @import "@xyflow/react/dist/style.css";
 @import "@pydemia/ui/flow-canvas.css";
