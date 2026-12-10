@@ -251,6 +251,27 @@
   --card-decoration: 0 12px 24px rgb(0 0 0 / 22%);
   --table-heading-fill: var(--surface-subtle);
 }
+[data-design="catalog"] {
+  --control-image: linear-gradient(rgb(255 255 255 / 12%), transparent);
+  --control-decoration: inset 0 1px 0 var(--material-highlight), 0 1px 2px rgb(0 0 0 / 12%);
+  --field-decoration: inset 0 1px 3px rgb(0 0 0 / 8%);
+  --card-decoration: inset 0 1px 0 var(--material-highlight);
+  --secondary-decoration: var(--control-decoration);
+  --pressed-decoration: inset 0 1px 3px rgb(0 0 0 / 18%);
+  --control-press-translate: 0 1px;
+  --field-fill: color-mix(in srgb, var(--background) 70%, var(--surface));
+  --table-heading-fill: var(--surface-subtle);
+  --component-heading-weight: 700;
+  --compact-radius: 6px;
+  --data-fill: var(--surface);
+  --bar-image: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #4169ac));
+  --catalog-field-border: color-mix(in srgb, var(--muted) 75%, var(--field-fill));
+  --catalog-button-fill: linear-gradient(var(--surface), var(--field-fill));
+}
+[data-design="catalog"][data-appearance="dark"] {
+  --field-decoration: inset 0 1px 3px rgb(0 0 0 / 28%);
+  --catalog-button-fill: linear-gradient(color-mix(in srgb, var(--foreground) 9%, var(--surface-subtle)), var(--surface-subtle));
+}
 [data-design="minimal"] {
   --field-radius: 4px;
   --control-tracking: -.015em;
@@ -1221,6 +1242,29 @@
     box-shadow: none;
   }
 }
+@scope ([data-design="catalog"]) to ([data-design]) {
+  :where([data-ui="button"][data-variant="outline"]) {
+    border-color: var(--catalog-field-border);
+    background-image: var(--catalog-button-fill);
+  }
+  :where([data-ui="button"][data-variant="outline"]):hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+  :where([data-ui="button"][data-variant="outline"]):active:not(:disabled) {
+    background-image: none;
+    box-shadow: var(--pressed-decoration);
+  }
+  :where([data-ui="input"][data-appearance="outline"], [data-ui="textarea"], [data-ui="select-trigger"], [data-ui="native-select"]:not([data-presentation="inline"])):not([aria-invalid="true"]),
+  :where([data-ui="checkbox-control"], [data-ui="radio-control"], [role="switch"]):where([data-state="unchecked"]):not([aria-invalid="true"]) {
+    border-color: var(--catalog-field-border);
+  }
+  :where([data-ui="badge"]) { border-radius: 999px; }
+  :where([data-slot="slider-track"]) > span { background-image: var(--bar-image); }
+  :where([data-slot="slider-thumb"], [data-slot="switch-thumb"]) { background-color: var(--foreground); }
+  :where([role="switch"][data-state="checked"]) > :where([data-slot="switch-thumb"]) {
+    background-color: var(--accent-foreground);
+  }
+}
 
 @supports not (backdrop-filter: blur(1px)) {
   [data-design="glass"], [data-design="fluent"], [data-design="spatial"] {
@@ -1266,5 +1310,9 @@
     --selection-decoration: none;
     --navigation-selected-shadow: none;
     --schedule-cell-shadow: none;
+  }
+  [data-design="catalog"] {
+    --bar-image: none;
+    --catalog-button-fill: none;
   }
 }

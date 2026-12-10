@@ -3,11 +3,12 @@
 ui.pydemia.ai의 Design mode 목록에서 디자인을 탐색하면 큰 상세 미리보기만
 바뀝니다. 데스크톱에서는 항목 클릭 또는 Enter로 적용합니다. 좁은 화면에서는
 후보를 선택한 뒤 적용 버튼을 누릅니다. Escape는 취소하고 선택 버튼으로 돌아갑니다.
-설정 없는 첫 방문은 Basic / Light / Neutral입니다. PRISM은 기존 디자인을 유지합니다.
+카탈로그 첫 방문에는 Catalog / Dark가 적용됩니다. 일반 앱의 기본 설정은 Basic / Light / Neutral입니다. PRISM은 별도 디자인을 사용합니다.
 
 | ID | 디자인 | 지원 밝기 |
 | --- | --- | --- |
 | basic | Basic | Light / Dark |
+| catalog | Catalog | Light / Dark |
 | glass | Glassmorphism | Light / Dark |
 | material | Material Inspired | Light / Dark |
 | fluent | Fluent Acrylic | Light / Dark |
@@ -35,7 +36,7 @@ Light 요청은 해당 Dark로 정규화합니다. 디자인 전환은 입력·�
 다른 디자인·밝기·팔레트를 사용할 수 있습니다.
 
 소비자 설치·CSS 연결·TypeScript 사용법은 [README](../README.md#design-mode-소비자-사용)에 있습니다.
-`releasedDesignModes`에는 21종이 포함되며 일반 앱에 `allowUnreleased`를 설정할 필요가 없습니다.
+`releasedDesignModes`에는 Catalog를 포함한 22종이 있습니다. 일반 앱에 `allowUnreleased`를 설정할 필요가 없습니다.
 
 디자인은 색상뿐 아니라 컨트롤 형태, 재질, 타이포그래피와 실제 업무 화면의
 구성을 함께 바꿉니다. Bento, Spatial, Skeuomorphism, Terminal, Retro, Pixel 후보는 업무 화면을 미리보기 맨 위에

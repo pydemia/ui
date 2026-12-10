@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 2,
+  "id": "sha256-4ed30e9287359fd2d92693bda51f327ecbd235ee09fed3e9a6227d1685940c77",
+  "baseUrl": "https://raw.githubusercontent.com/pydemia/ui/main/docs/r/releases/sha256-4ed30e9287359fd2d92693bda51f327ecbd235ee09fed3e9a6227d1685940c77/",
+  "sourceDigest": "4ed30e9287359fd2d92693bda51f327ecbd235ee09fed3e9a6227d1685940c77",
+  "itemCount": 161,
+  "files": [
+    {
+      "name": "pyd-accordion",
+      "sha256": "b9c3a9a2ea0cde8695a705a8506a6ef878b15c360cee3ba50bd503ce6e5f6886"
+    },
+    {
+      "name": "pyd-action-bar",
+      "sha256": "db3d82c83703e995f9f8dba6b9fce7a24f5009f3f7bdde692f3ef85548df4abd"
+    },
+    {
+      "name": "pyd-affixed-input",
+      "sha256": "e0a60754fbb646e082610ca9eb3046c6fb805a0e4cd4143444e0646e8ab947e3"
+    },
+    {
+      "name": "pyd-agent-status",
+      "sha256": "48219ee3a9573ab58691740fba616cab2d5980ec533b286b7c8b23f9a997d5d6"
+    },
+    {
+      "name": "pyd-alert",
+      "sha256": "00e3e2e8a8877a6bdb94fd843ac423ef6c7c5c48e243a9b9a74a9740112697f3"
+    },
+    {
+      "name": "pyd-alert-dialog",
+      "sha256": "84368a2f132a9e4ed09bc22ee9025779589db05d346b52131afafde03311a9ef"
+    },
+    {
+      "name": "pyd-anchor-nav",
+      "sha256": "9a5350f5a6d61415d96278ca49c21513f50af94cb079c2b3272fa393b18770fd"
+    },
+    {
+      "name": "pyd-app-shell",
+      "sha256": "21768525863cddac31c9688df579c02f51b4e29bd52b8fd68635e08da410f46a"
+    },
+    {
+      "name": "pyd-approval-card",
+      "sha256": "09c0eab99d4211897bab3fe83fd83f98b8112078e25501dbd8c904d6d0984553"
+    },
+    {
+      "name": "pyd-artifact-viewer",
+      "sha256": "1da37a9d21d18fe04a9719a047c4e2f4bd343ab06d13c5c6bc222944ac2927ba"
+    },
+    {
+      "name": "pyd-autocomplete",
+      "sha256": "5ba912e260966361bd55a1f3c0b5b0e0fbb83e4b99ceeb207212f89897be6f29"
+    },
+    {
+      "name": "pyd-avatar",
+      "sha256": "7b13d0a28ad349bd81c88adb80958da4cf511181b5b560a0338bc2e1b9c46109"
+    },
+    {
+      "name": "pyd-avatar-group",
+      "sha256": "5cdcc24f758abdf43ac6dd050eb6ffc797cfad47e74334c737ed78704edaaccf"
+    },
+    {
+      "name": "pyd-avatar-uploader",
+      "sha256": "3c0ef1890180867f300c249d0e159391a262763c8432bbb237296f3c92b7baac"
+    },
+    {
+      "name": "pyd-badge",
+      "sha256": "a37ef424187f0c1694ce3be23d05705cdadeb2549cce893f63592cecc783e6bf"
+    },
+    {
+      "name": "pyd-bar-list",
+      "sha256": "e46b91596d7b09b52ff8d4c5d8c1e7311f69b74410e4797401f4a03e4740bfb7"
+    },
+    {
+      "name": "pyd-block-editor",
+      "sha256": "4ebab1a3cb3b4e721dd1bc5e9614f561fbcb376452e8bfc13cbe0f1f5b2267b1"
+    },
+    {
+      "name": "pyd-board",
+      "sha256": "62a7587985c8e79d303a07d2ba73bc7949dfbc125b6e49e88e04b78479164a06"
+    },
+    {
+      "name": "pyd-box-plot-chart",
+      "sha256": "ab308a439092bf037924381782ae0aa204125ed401170fa295b8807f887de432"
+    },
+    {
+      "name": "pyd-breadcrumb",
+      "sha256": "b2b7f39d60f2378f7d40b6b84ff99168826c9d463785c2794e07d247e75d53ee"
+    },
+    {
+      "name": "pyd-bullet-chart",
+      "sha256": "f13fed681c12e817a6a78d28d0bcdd4b7f717398341ad7b97736efaeebdafe11"
+    },
+    {
+      "name": "pyd-button",
+      "sha256": "99dbcfd3ba272a7e7da424d119cce52a5c772ba469ba3c2fcee5d71362d645aa"
+    },
+    {
+      "name": "pyd-button-group",
+      "sha256": "9690aa1cbc1cbd4a6fef82f3d5d9ecab9df652923a6f23fd884625d3afb2d2f2"
+    },
+    {
+      "name": "pyd-calendar",
+      "sha256": "7a952989fe5e9bc494eedda3ccae4f634b4878957385ea9ddbf0ce8e7f1b7179"
+    },
+    {
+      "name": "pyd-calendar-heatmap",
+      "sha256": "88c60d1696c5da8652300230acb1acc78f03e77718585ce3c15b8ee4475afa64"
+    },
+    {
+      "name": "pyd-calendar-scheduler",
+      "sha256": "5cd8658b2e566af82f6da4f1edccc9c3e97511d1e9358cc8aa7700e05c521609"
+    },
+    {
+      "name": "pyd-card",
+      "sha256": "fbe1c5b55188f07d1d356bd05b2d556ea0186a100dfe385796c56d2f1f3d0241"
+    },
+    {
+      "name": "pyd-carousel",
+      "sha256": "de60659891831413a6e3d3a04b1bc4b92c0fd0e6d74b930c3df7f4ceb497fc5b"
+    },
+    {
+      "name": "pyd-checkbox",
+      "sha256": "e07f2712b5a165aaa1406a4af8a105be6aa3c5e12289df953e463821f7bd546a"
+    },
+    {
+      "name": "pyd-citation-list",
+      "sha256": "75bebc1c23a26cfd5ee5b2a39cb952f6002baef452481218dc084ac72c1f0cf4"
+    },
+    {
+      "name": "pyd-code-block",
+      "sha256": "66555b6d5378527104e7bf25ec53e060a7f189b8067535336760913d2726c66d"
+    },
+    {
+      "name": "pyd-code-editor-shell",
+      "sha256": "d120d8ecc660048df1eaba53fc82b02935c8dcb1b49499122697c656a49d7c89"
+    },
+    {
+      "name": "pyd-collapsible",
+      "sha256": "80a0429691d607a3046eeee5841cf01ef7b683b17a6e2a089d1873b64d168b87"
+    },
+    {
+      "name": "pyd-color-input",
+      "sha256": "cb3ab4f1b870c6c5c2a6441bf2702a470d7e9bbe61a02a67b59358c600214ebe"
+    },
+    {
+      "name": "pyd-color-picker",
+      "sha256": "7cacf51a0fba56aefd2cc1e8096a9e22d0cdb6682c581d1b190b0beb50378d87"
+    },
+    {
+      "name": "pyd-combobox",
+      "sha256": "b1d940c2a02811026e4a4b56d1d4a8881ac91c196fee0b27435b1ac1f97fe2f1"
+    },
+    {
+      "name": "pyd-command-palette",
+      "sha256": "bd1b3187378cf041fb07dc383f9f822a098190f2224071fbc55f6f68e4a67cd6"
+    },
+    {
+      "name": "pyd-content-list",
+      "sha256": "5a9608a23ccb0548111019e825c3824928fa3e9a1a8767991bd767a9e8db4b28"
+    },
+    {
+      "name": "pyd-context-menu",
+      "sha256": "9cb95fd7a48b1ee4c264cf6059d1e7903eadb8b803663606d76a40dacb84b3d8"
+    },
+    {
+      "name": "pyd-conversation",
+      "sha256": "8af50e303ac78f3a33ecf36f10b5d4cd69e723f9624971aaa7dea5c8619c7e50"
+    },
+    {
+      "name": "pyd-copy-button",
+      "sha256": "e463c75d15b33c1fe981ad4bfef01307b8e3a177a590eb1667581c82c41f57d7"
+    },
+    {
+      "name": "pyd-dashboard",
+      "sha256": "da5d5b838d2fa01f3634c26e4276066d9213e202745ff712aa0e0a44a83f62aa"
+    },
+    {
+      "name": "pyd-data-chart",
+      "sha256": "29b5de182553eb642242592a2e6cec698e32c9fdf2955e8a91ef11f68f168647"
+    },
+    {
+      "name": "pyd-data-list",
+      "sha256": "3574677bb40926a5ef8415ae85e71d9260595bb53eefabcbc82142163ca7a4fd"
+    },
+    {
+      "name": "pyd-data-table",
+      "sha256": "60636cacecc5f1ec708492206776c1492d419aba9d8d44fb4a0d5b5f492290ed"
+    },
+    {
+      "name": "pyd-date-picker",
+      "sha256": "42a7671fc2415842b71fa08179ea032811a28e0bbc0b461cbea4d147a3900385"
+    },
+    {
+      "name": "pyd-date-range-picker",
+      "sha256": "600fd79e6539d408204ab24d757b58da25f4513de65448457a2215afd0dc44e9"
+    },
+    {
+      "name": "pyd-date-time-picker",
+      "sha256": "28af956ef379378eadbdaca477d02f839bd70b0b74be5bc896ac4b1196859173"
+    },
+    {
+      "name": "pyd-design-modes",
+      "sha256": "b5682f9046e1001724ddaf8b92ce296f0d8c24a4315c1006f0bf44d08d07b927"
+    },
+    {
+      "name": "pyd-dialog",
+      "sha256": "a4f31374a2c28550b9f96d80a059c20ede7b651e9d92e01fe9d516a25085dcad"
+    },
+    {
+      "name": "pyd-diff-viewer",
+      "sha256": "adfa0232fc56adacb8a1b6c171df1520243888948b4f39716dca23b5daf90126"
+    },
+    {
+      "name": "pyd-donut-chart",
+      "sha256": "1a5b756f27781aff32e973f44e06e303e416395c075749c116cc0d5ecaf4856f"
+    },
+    {
+      "name": "pyd-drawer",
+      "sha256": "9ba0482f299d9440bc03cfa67e97f3da6e29bc2bb7406093b49da32218c76e5c"
+    },
+    {
+      "name": "pyd-dropdown-menu",
+      "sha256": "38c6fbf3e3096c25f18de8bb2fe703d967cc31475ad8421b607be721ad176f70"
+    },
+    {
+      "name": "pyd-dropzone",
+      "sha256": "1bbfc6ade9ca5ebae4645c1a6ee06bc5d59200cbe080098b78b649662946d36b"
+    },
+    {
+      "name": "pyd-editable",
+      "sha256": "a78a78cf80bfe0c776b9dd01d8eec8a779a2778c27c4a81c4e04cd5342fb7afe"
+    },
+    {
+      "name": "pyd-empty",
+      "sha256": "e194d9450171fd75d6ea05c7b0ffe85ffbbfa5883b37bd55378103cb03d6ab25"
+    },
+    {
+      "name": "pyd-favorite-toggle",
+      "sha256": "c60ae0f9a318d0981c7ecd2cb778a8df79dc3a0f73ce47b3c83b34f3df2bf77a"
+    },
+    {
+      "name": "pyd-field",
+      "sha256": "eaadbe4144447480bbb5b60f30955dcf0241ca7fcacb51c415ca33f8b28aff35"
+    },
+    {
+      "name": "pyd-file-upload",
+      "sha256": "8fb52f32e7cd41db3e13fd51bb51b3e297e31daa135128cd53b5ee5a31d9f206"
+    },
+    {
+      "name": "pyd-filter-bar",
+      "sha256": "4f5a78466fd42a0c1b28880d36ae51238ed1f8249888a1cc9262681d44b6df6d"
+    },
+    {
+      "name": "pyd-flow-alignment",
+      "sha256": "2ec1b0a1571f3a34193639b368f66bdcff9572debbce977cfcd7bee0361dc0ad"
+    },
+    {
+      "name": "pyd-flow-canvas",
+      "sha256": "0d1176fa42cc98cf939aec5c9038e3650db4f208017ea0bbe73841b05d9e65df"
+    },
+    {
+      "name": "pyd-flow-clipboard",
+      "sha256": "888889fb743408579f0eb064c015d488a30e06665eaf3c4dd320e8e7306c2a31"
+    },
+    {
+      "name": "pyd-flow-grouping",
+      "sha256": "726f509e1a1fb6cba6d319077ecf3ebcb5540021a86b87efb411b06c120eca1a"
+    },
+    {
+      "name": "pyd-flow-history",
+      "sha256": "8043689faaa7449e206ccf6005fe0f9ea46ebd341079712056efff7fea3e5652"
+    },
+    {
+      "name": "pyd-flow-layout",
+      "sha256": "df8d55bffbf9a89afb8d49c0aebf11a9012e40b83b5a501158e38d4af8a962ea"
+    },
+    {
+      "name": "pyd-footer-nav",
+      "sha256": "2bd0cc2c10d646dff557bfb64fbe5f731fa8108c110a079e3c84771f85cf5479"
+    },
+    {
+      "name": "pyd-form-wizard",
+      "sha256": "d4261c06a5df7818a893b0a0aa215ca54f078ca87a184563452981847e07fa54"
+    },
+    {
+      "name": "pyd-funnel-chart",
+      "sha256": "36fc5a58889c4cf1a1e065e1933d27436dd860540bb096884f42d73f9b71f033"
+    },
+    {
+      "name": "pyd-gantt",
+      "sha256": "81591c651dc59cd0ac3a756d08a322873657df4e12fe9402c5459a519d6f7379"
+    },
+    {
+      "name": "pyd-global-nav",
+      "sha256": "83fb89c47e5b9294ecb6f459f029163a3c931f6e9f57eb5ab79341e86874f86b"
+    },
+    {
+      "name": "pyd-heatmap",
+      "sha256": "1616e7f9be2a64a7d527e174c8bbe9f1de80bb30fdf2472dcc52e2be4d0fdb75"
+    },
+    {
+      "name": "pyd-histogram-chart",
+      "sha256": "cebcb9bbe7f31775be1ccb02fe5967ab8e48bcadf70f7e4f670cab77b1346807"
+    },
+    {
+      "name": "pyd-hover-card",
+      "sha256": "12cb311d9b4f7ae9837fce297d60d974a10dbd51ce6147e22300891baab9d3ab"
+    },
+    {
+      "name": "pyd-icon-button",
+      "sha256": "d3ae26c4383584d4fe3753e9d457f16f98092a87475ee1442c670fa6ef1cf0eb"
+    },
+    {
+      "name": "pyd-image",
+      "sha256": "6f4020d27ef920cfd2d0a5d471a31a658e93db14bd572df8b6d89c7700346c4d"
+    },
+    {
+      "name": "pyd-image-cropper",
+      "sha256": "60ddcf8a1a6d3038171bb40b0ee244d6378ce0bc1a86a097a0359acd52b03ca1"
+    },
+    {
+      "name": "pyd-input",
+      "sha256": "b37dabcff696f74008ef50e485467ad0350c1ca760477bc365ec5bcc9fb37fd4"
+    },
+    {
+      "name": "pyd-input-group",
+      "sha256": "5742f3a625cfca86ad38df441daebc9acd1ee319c2a7c075224d8f0007dfdf9f"
+    },
+    {
+      "name": "pyd-item-list",
+      "sha256": "ab4d9be62612cb8e270c741d0830f3a71c2833321e43c26868980ae1043aadfb"
+    },
+    {
+      "name": "pyd-json-viewer",
+      "sha256": "e041cbf1184fb25d9801efd5493f16d842bf24325ae6d37fc70dbe9fb0e63e7f"
+    },
+    {
+      "name": "pyd-kanban",
+      "sha256": "7e515202cdcf5e7adce78c4ada0b835cac7c817a561924ba8bd70cf3e283febb"
+    },
+    {
+      "name": "pyd-label",
+      "sha256": "daba60ead369a3affd3e907257adf67dc879593ebc1e51b0e988c284da1b33ce"
+    },
+    {
+      "name": "pyd-lightbox",
+      "sha256": "c7ae5eb0ec761d39ee2c35d6bfb1a91e2e4cd23a2308e2631fa1758abfe32912"
+    },
+    {
+      "name": "pyd-local-nav",
+      "sha256": "a94c28d08457298de6292e46aa629fec15bd7f58019f473b8b4b585695cf7451"
+    },
+    {
+      "name": "pyd-log-console",
+      "sha256": "63d1f06bdbbc68998f85eed1b09c99669e7ebadce121d763749d936f31d87675"
+    },
+    {
+      "name": "pyd-log-viewer",
+      "sha256": "792d14b3a60e4e8fb9c6bf402cad3d174953cf662a8d6320627031a7e1e817b0"
+    },
+    {
+      "name": "pyd-markdown",
+      "sha256": "ebd75a4fdef2b27f3cce5f040ac3105a2c273443dd5cf5d5ce1100c4fcfe00fd"
+    },
+    {
+      "name": "pyd-markdown-editor",
+      "sha256": "51067b9f884c5f04c43221a821a81da8a43f00ec2fff289de12cc83972a6939a"
+    },
+    {
+      "name": "pyd-master-detail",
+      "sha256": "728a546a67ca5d7286466d0ac15aebca698632a6b8e4d8ddc7461002f9a5b3fe"
+    },
+    {
+      "name": "pyd-menubar",
+      "sha256": "b3152e37393f916ce459018717f3ee7e5e33dc32036be5f2b29499f06bb80553"
+    },
+    {
+      "name": "pyd-message",
+      "sha256": "312db0c12e4db9ed89b9e833c8191843c522b25d69cbfe875fa4f7d6466ef258"
+    },
+    {
+      "name": "pyd-metric-card",
+      "sha256": "d1018ab9be4c06ac563fc508f6bc883f70b92bec70498a806626be3d8145d736"
+    },
+    {
+      "name": "pyd-model-selector",
+      "sha256": "da7c248195a18259a5a607a53637e52830d57e94ec5a7f94db25adffa5cbfd7d"
+    },
+    {
+      "name": "pyd-monotone-icons",
+      "sha256": "4a34cf18cb524bdc1bbbcf2adf8f8213b6b2a6acf8340c9ee6b11633630ea72b"
+    },
+    {
+      "name": "pyd-month-picker",
+      "sha256": "1737de3666066e47409cc02ef2ac238397defe93a40272359093f38db9c90121"
+    },
+    {
+      "name": "pyd-multi-select",
+      "sha256": "bb85d7b1bb6db4e823b1102799feeccf37b3e0a14be84193cb4a3a0d0f038cfb"
+    },
+    {
+      "name": "pyd-native-select",
+      "sha256": "1edefda5de921db33b00208f0635d84b7655ef76c7b694df7a909777eded64cc"
+    },
+    {
+      "name": "pyd-navigation",
+      "sha256": "9ead73d354eca4c4a09dadceebd5ed72724237bb466a9a9cb3a4fa4410221e04"
+    },
+    {
+      "name": "pyd-navigation-menu",
+      "sha256": "44b2b41056a483f0152b57ef699840571266825e5929454fa5ff71a016433727"
+    },
+    {
+      "name": "pyd-navigation-shell",
+      "sha256": "95c55fb2cd881c0cc27e42fa18abd9e177e93629d822f13653fc0888693b477f"
+    },
+    {
+      "name": "pyd-node-canvas",
+      "sha256": "f761cca66096b1e8d91bf8270b4243aa49a680785ed0f67dca5687cc3485f8b9"
+    },
+    {
+      "name": "pyd-notification-center",
+      "sha256": "424ad9b903d86ca19eb31ff97b1f8ff5d48a197434b18f498a6d4f89d9a88b54"
+    },
+    {
+      "name": "pyd-number-input",
+      "sha256": "946e970bc3baad37696d89babc553c5bef65485934bf2078267412374109c09d"
+    },
+    {
+      "name": "pyd-page-header",
+      "sha256": "879630ff2f7fe0ce4fd0ca01efafe4d91085ccc063c4fea0349a913386ab88f7"
+    },
+    {
+      "name": "pyd-pagination",
+      "sha256": "fb98f1ec8ce9aab8d13b02128f2fadabde283c9fe1dae7aea258a5189eba7d77"
+    },
+    {
+      "name": "pyd-password-input",
+      "sha256": "1c80f8e6fca1a5315244a8a456413934021e6e1c11da9cde987914ebb51e1bf3"
+    },
+    {
+      "name": "pyd-pin-input",
+      "sha256": "9f6311d76f5b9e396cf3d4db4fa78792c37b2a77bcb46a6aeaa354d8c7881f14"
+    },
+    {
+      "name": "pyd-pivot-table",
+      "sha256": "c07f1080aa9f3f6e3c5473ef015f22107c5d94ef59515ab82aa0973e1681e353"
+    },
+    {
+      "name": "pyd-popover",
+      "sha256": "b42745257b6d2ed39a469b84350924c5f4acd1db900c8e38d00cf8bf808ffdeb"
+    },
+    {
+      "name": "pyd-portal-scope",
+      "sha256": "c5a08454a63a013dab46141a9acb17eaad536f1a16f922da0164a034a23e3632"
+    },
+    {
+      "name": "pyd-progress",
+      "sha256": "4a18ef68dcd2f718b95f698e050bd4792fc81906e2814ff7b5b15250050b662c"
+    },
+    {
+      "name": "pyd-prompt-input",
+      "sha256": "5a952d7be6dc8e9918d6113f111fe97473605bc85779d1118268f329c3013237"
+    },
+    {
+      "name": "pyd-query-builder",
+      "sha256": "716be71168a4d80fd96057e91fb9c4eb3a91e949229e416e40edbc1975b20325"
+    },
+    {
+      "name": "pyd-radar-chart",
+      "sha256": "03e471826bc69381e9022412212f4f1edf393ec8ce37e0f44e1a0d9e070e09ca"
+    },
+    {
+      "name": "pyd-radio-group",
+      "sha256": "28f9f71eca75adcb79f7b164c47945d2e2d877bb7a21b67a000899342c369636"
+    },
+    {
+      "name": "pyd-range-slider",
+      "sha256": "9e8d606eca0cb0506cdb3f9826f9f3fa7303fb24907493b560ce23f887ea3a42"
+    },
+    {
+      "name": "pyd-rating",
+      "sha256": "75f3036f466bbcfd5adf1eaa7b023547a4a1fa750292fcb6bbb2505eeeca490b"
+    },
+    {
+      "name": "pyd-reasoning",
+      "sha256": "8c1f0551b9d7a5d8aebd94efbbf6384442dd7d78a0629ce08145805d7bcb867e"
+    },
+    {
+      "name": "pyd-resizable-panels",
+      "sha256": "287beda56f8c732e1378034fa4c78a63d42c743c0e211467df69cd4154728c56"
+    },
+    {
+      "name": "pyd-response-feedback",
+      "sha256": "ec7336eba3e3f1bc976d4ad4df0dbcf4caf0de5e543f75e6a043a6cd590c110b"
+    },
+    {
+      "name": "pyd-result-state",
+      "sha256": "35e4d2228a24616a54f244f73934ed890c12025a055d61e62d17a55b0225b41b"
+    },
+    {
+      "name": "pyd-right-panel",
+      "sha256": "44185104db9c10b27226140489194010cc0671286d1039a833ce40db0cc19e50"
+    },
+    {
+      "name": "pyd-sankey-chart",
+      "sha256": "03570fd310b6fc5e7f37f2ba11869270e99159316f9d9877420e7ff90c51c3b1"
+    },
+    {
+      "name": "pyd-scatter-chart",
+      "sha256": "0dfff7cb5985f2a61d2f4daa19daefa847969c450f0a8d4666c8dee697338454"
+    },
+    {
+      "name": "pyd-scroll-area",
+      "sha256": "c53a5332d7d1b452bfe06ad00c1f3328595a4df5f2de12dc821f132899b0d776"
+    },
+    {
+      "name": "pyd-search-input",
+      "sha256": "5c9abc577815985276643aacc7d73476358d12567d3c307ca48c2fc1c041d543"
+    },
+    {
+      "name": "pyd-segmented-control",
+      "sha256": "3523c4dc83dcf9cbc68ba8bee5de82e1157c6c244d11902f4f53497f55312452"
+    },
+    {
+      "name": "pyd-select",
+      "sha256": "bb1c0bbf888eacee345d0f85c01bb61b8bfee1e277ed05766dad288d3eedbe19"
+    },
+    {
+      "name": "pyd-separator",
+      "sha256": "f7653e53ac11ac4e04a0b63a8f697e78147527469a9dcbaf1935d4db02fddb53"
+    },
+    {
+      "name": "pyd-sidebar",
+      "sha256": "242d505636ba91382177a4ffa7982b81b2ef73e2b6524f0faed8ae55c510f385"
+    },
+    {
+      "name": "pyd-skeleton",
+      "sha256": "df5381c00b5eae76571ec2a284d4aca89261c5316c67a43bf76d958eb70f2a81"
+    },
+    {
+      "name": "pyd-slider",
+      "sha256": "5608b274430a4f8a016e762b368c9781d6ca1d54f6a200318813c73cca7022ea"
+    },
+    {
+      "name": "pyd-snippet",
+      "sha256": "3e8f128f82fce90e04d6925e2236e77bbddce6bb700c579c6329b201a901061f"
+    },
+    {
+      "name": "pyd-sparkline",
+      "sha256": "01d88d96333d948a290af7fe749e7b83a67157d2eedfbb15c8e4691dab89fd9c"
+    },
+    {
+      "name": "pyd-spinner",
+      "sha256": "34089e7f40e4d8dd49f4e81b53467a16c18a5449d9de09a0b9968995bb70df5f"
+    },
+    {
+      "name": "pyd-stepper",
+      "sha256": "8d3be4284eccba4f474e7151cdbdebcc80c0d97e77907f7893d3e4e7d3c9a938"
+    },
+    {
+      "name": "pyd-switch",
+      "sha256": "2a6707818f478d209db03c79396a06d43627934f5431f3cb1fa4692f236432a6"
+    },
+    {
+      "name": "pyd-table",
+      "sha256": "da7c8d310aa9528d4c69257af75aa75462a405d95420ceb3b1259bb25c9796c0"
+    },
+    {
+      "name": "pyd-tabs",
+      "sha256": "76e49ff9849206b46248b6647c03b9599f539962e3fd42d41141156d38d8b9fb"
+    },
+    {
+      "name": "pyd-tags-input",
+      "sha256": "7167c5968d8a464f56163f941418f8ed93739d09e1f00cf7c2dfafda24ec397d"
+    },
+    {
+      "name": "pyd-terminal",
+      "sha256": "0cedd396511bbec471e0c0be9e45b34e535c683b1abc11a20d7f7a64b11c9b80"
+    },
+    {
+      "name": "pyd-textarea",
+      "sha256": "e8bfd5d264df36cbe8c0f889dc1d3fa7ffd23baaf2d6a2f683a67aaa54a5e021"
+    },
+    {
+      "name": "pyd-thread",
+      "sha256": "1b1c4d6abfc8cf1e886f2ee90b4e4114ffde90ccd189d45f7cf6d94ae70a9cc6"
+    },
+    {
+      "name": "pyd-time-picker",
+      "sha256": "ecc896f79d391d6eac5ffa352d025b6f4f5d5e81adb4e8d0db423fb1f76e163b"
+    },
+    {
+      "name": "pyd-timeline",
+      "sha256": "a3f25720525ef90fc2adf843bf4ca8e1710457e573eb54dc7365378fbab3b26c"
+    },
+    {
+      "name": "pyd-toast",
+      "sha256": "ebc906091c0588659c5e976eb58f2c2b44afe5c6be0d27392b0fd13b1e32ab0e"
+    },
+    {
+      "name": "pyd-toggle",
+      "sha256": "1adcf45f12613b1a8869070633db65f526a264919bc231dce884dc9973ef3094"
+    },
+    {
+      "name": "pyd-toggle-group",
+      "sha256": "43741bf8ce5991023504577ecf14c92cf02a83dcb6a766480eddc3d1ab5e530a"
+    },
+    {
+      "name": "pyd-tokens",
+      "sha256": "c14d773bc19b587828da81491dea8d842b31bccdbb037d590d00b706fc4f8f61"
+    },
+    {
+      "name": "pyd-tool-call",
+      "sha256": "59ad6c717147472241ecfac6b726ceda20c27d5fc7c5d968a7727f87ce410afc"
+    },
+    {
+      "name": "pyd-tooltip",
+      "sha256": "1b55dd8934b6181fe54729bf6f997b52540e4882521604cb148f2e76d1bc1496"
+    },
+    {
+      "name": "pyd-transfer-list",
+      "sha256": "a8428841d486925201bd17b6b46486170d5441b7b2679da0db38476b4eac5848"
+    },
+    {
+      "name": "pyd-tree",
+      "sha256": "4ae01faf89b790e34f3e51c46ef2e67f94c487f210a311f22cbb21e4a93638ba"
+    },
+    {
+      "name": "pyd-tree-nav",
+      "sha256": "d940b1405881842173cc389236f8776c830ea6e654917b6bf63be9150a232a07"
+    },
+    {
+      "name": "pyd-tree-select",
+      "sha256": "a9aef9d3e903ceecac5e145b6c6da759bab8e19ef582e9e76809869169cfce87"
+    },
+    {
+      "name": "pyd-treemap-chart",
+      "sha256": "83d262676be14cf796123b59b02ebe40ae49434de40444f29dd6f43d4b16ec72"
+    },
+    {
+      "name": "pyd-utils",
+      "sha256": "19ec0eb3d09c20679d3ab4fe7afc921dc493675a41a526e6af2c910b37255999"
+    },
+    {
+      "name": "pyd-waterfall-chart",
+      "sha256": "e5c8c6c07de8f91ff2090fa99051c861af5c3e742badead5a1b27e81b14f9a06"
+    },
+    {
+      "name": "pyd-year-picker",
+      "sha256": "43dd44598d076a221edff8408e42fe322358fa9c9cde7d3ef207dcf1dad4d2fb"
+    }
+  ]
+}

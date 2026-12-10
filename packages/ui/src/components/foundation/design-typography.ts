@@ -3,7 +3,7 @@ import type { DesignModeId } from "./design-modes";
 export type DesignTypography = { headline: string; ui: string; data: string };
 
 /** Approved public families; actual faces and notices are listed in research/design-fonts.json. */
-export const designTypography: Record<Exclude<DesignModeId, "basic">, DesignTypography> = {
+export const designTypography: Record<Exclude<DesignModeId, "basic" | "catalog">, DesignTypography> = {
     "glass": {
         "headline": "Manrope",
         "ui": "Work Sans",

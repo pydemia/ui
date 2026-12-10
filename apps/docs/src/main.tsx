@@ -15,6 +15,7 @@ import { IntakeWorkspace } from "./intake-workspace";
 import { ReviewWorkspace } from "./review-workspace";
 import { FlowWorkspace } from "./flow-workspace";
 import { catalog } from "./catalog";
+import { CatalogGallery, catalogThemeOptions } from "./catalog-gallery";
 import { ComponentGuidePanel } from "./component-guides";
 import { useThemeController } from "./theme/controller";
 import { useProfileBridge } from "./theme/profile-bridge";
@@ -23,6 +24,8 @@ import "@pydemia/ui/design-modes.css";
 import "./styles.css";
 
 const hexColor = /^#[0-9a-fA-F]{6}$/;
+const flowPage = location.pathname === "/flows" || location.pathname.startsWith("/flows/");
+const pageThemeOptions = flowPage ? { allowUnreleased: import.meta.env.DEV } : catalogThemeOptions;
 const profilePath = import.meta.env.DEV ? "profile-qa.html" : "examples/profile/index.html";
 const contrastPairs = [
     { name: "본문", foreground: "--foreground", background: "--background" },
@@ -99,10 +102,11 @@ function App() {
         sidebarCategories[0],
     );
     const [componentMenuOpen, setComponentMenuOpen] = useState(false);
-    const theme = useThemeController({ allowUnreleased: import.meta.env.DEV });
+    const theme = useThemeController(pageThemeOptions);
     const { settings, notice, resetOverrides } = theme;
     const { colormap, overrides, appearance: mode } = settings;
     const dark = mode === "dark";
+    const homeUrl = writeThemeUrl(new URL(import.meta.env.BASE_URL, location.origin), settings, catalogThemeOptions);
     const values = Object.fromEntries(Object.entries(theme.values).map(([token, value]) => [token, expandHex(value)]));
     const shape = resolveThemeTokens(settings, { allowUnreleased: import.meta.env.DEV });
     const exampleFrame = useRef<HTMLIFrameElement>(null);
@@ -243,7 +247,7 @@ function App() {
     function toggleDark() { theme.setAppearance(dark ? "light" : "dark"); }
     function setColor(token: ColorToken, value: string) { theme.setOverride(token, value); }
 
-    if (location.pathname === "/flows" || location.pathname.startsWith("/flows/")) {
+    if (flowPage) {
         return <div className="site-shell">
             <a className="skip-link" href="#flow-main">본문으로 이동</a>
             <header className="topbar">
@@ -279,7 +283,7 @@ function App() {
             <a className="skip-link" href="#main">본문으로 이동</a>
             <header className="topbar">
                 <div className="topbar-inner">
-                    <a href="#overview" className="wordmark" aria-label="pydemia UI 개요">
+                    <a href={homeUrl.href} className="wordmark" aria-label="pydemia UI 카탈로그 홈">
                         <img
                             className="brand-mark"
                             src={`${import.meta.env.BASE_URL}favicon.svg`}
@@ -405,7 +409,7 @@ function App() {
                     <section id="overview" className="intro" aria-labelledby="page-heading">
                         <div className="eyebrow"><span className="eyebrow-line" /> DESIGN SYSTEM / OPEN CODE</div>
                         <div className="intro-head"><div><h1 id="page-heading">pydemia UI</h1><p>소스 코드를 직접 관리하는 React 컴포넌트와 검토된 내부 registry입니다.<br className="desktop-break" /> 같은 토큰을 쓰는 컴포넌트, 코드, 실제 사용 예시를 한곳에서 확인할 수 있습니다.</p></div><div className="intro-count"><strong>{String(catalog.length).padStart(2, "0")}</strong><span>COMPONENTS<br />IN THE PROTOTYPE</span></div></div>
-                        <div className="intro-meta"><span>React 19</span><span>Tailwind CSS 4</span><span>shadcn registry</span><span>source owned</span><a className="text-link" href="/v2/">Studio v2 데모 <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+                        <div className="intro-meta"><span>React 19</span><span>Tailwind CSS 4</span><span>shadcn registry</span><span>source owned</span><a className="text-link" href={homeUrl.href + "#playground"}>Playground <ArrowUpRight size={16} aria-hidden="true" /></a><a className="text-link" href="/v2/">Studio v2 데모 <ArrowUpRight size={16} aria-hidden="true" /></a></div>
                     </section>
 
                     <section id="components" className="doc-section" aria-labelledby="component-heading">
@@ -467,7 +471,7 @@ function App() {
                                     {(getDesignMode(settings.design).defaultColormap?.swatches[mode]
                                         ?? ["--background", "--accent", "--message-user-background"].map((token) => getDesignMode(settings.design).palettes[mode][token as ColorToken]))
                                         .map((color, index) => <span key={index} style={{ background: color }} />)}
-                                </span><strong>Design default</strong><small>{getDesignMode(settings.design).defaultColormap?.name ?? "기존 Neutral 팔레트"}</small>
+                                </span><strong>Design default</strong><small>{getDesignMode(settings.design).defaultColormap?.name ?? (settings.design === "basic" ? "기존 Neutral 팔레트" : getDesignMode(settings.design).name)}</small>
                             </button>
                             {colormaps.map((option) => (
                                 <button
@@ -662,15 +666,39 @@ function App() {
     );
 }
 
+const galleryHashes = new Set(["", "#gallery-main", "#playground", "#library", "#workspaces"]);
+function isGalleryRoute() {
+    const url = new URL(location.href);
+    return !flowPage && !url.searchParams.has("component") && url.searchParams.get("view") !== "docs" &&
+        galleryHashes.has(url.hash);
+}
+
+function CatalogEntry() {
+    const [gallery, setGallery] = useState(isGalleryRoute);
+    useEffect(() => {
+        const update = () => setGallery(isGalleryRoute());
+        window.addEventListener("hashchange", update);
+        window.addEventListener("popstate", update);
+        return () => {
+            window.removeEventListener("hashchange", update);
+            window.removeEventListener("popstate", update);
+        };
+    }, []);
+    useLayoutEffect(() => {
+        const anchor = document.getElementById(location.hash.slice(1));
+        anchor?.scrollIntoView({ behavior: "instant" });
+    }, [gallery]);
+    return gallery ? <CatalogGallery /> : <App />;
+}
+
 const root = createRoot(document.getElementById("root")!);
 let disposed = false;
 import.meta.hot?.dispose(() => { disposed = true; root.unmount(); });
 if (location.pathname === "/prism" || location.pathname.startsWith("/prism/")) {
     import("./prism/page").then(({ mountPrism }) => { if (!disposed) mountPrism(root); });
 } else {
-    const bootOptions = { allowUnreleased: import.meta.env.DEV };
     const restoreBootstrap = applyThemeToElement(document.documentElement,
-        parseThemeUrl(new URL(window.location.href), bootOptions).settings, bootOptions);
+        parseThemeUrl(new URL(window.location.href), pageThemeOptions).settings, pageThemeOptions);
     import.meta.hot?.dispose(restoreBootstrap);
-    root.render(<App />);
+    root.render(<CatalogEntry />);
 }

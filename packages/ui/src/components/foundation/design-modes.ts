@@ -1,4 +1,4 @@
-/** Pure metadata for the 21 supported design modes. */
+/** Pure metadata for the supported design modes. */
 import { designDefaultColormaps, type DesignDefaultColormap } from "./design-default-colormaps";
 import { designTypography, type DesignTypography } from "./design-typography";
 export type Appearance = "light" | "dark";
@@ -256,12 +256,13 @@ export const basicShapeTokens: ThemeTokenMap = {
     "--font-ui": "Inter, \"Noto Sans KR\", system-ui, sans-serif"
 };
 
-export const designModeIds = [
+const atlasModeIds = [
     "basic", "glass", "material", "fluent", "neumorphic", "flat",
     "bento", "brutal", "clay", "skeuo", "dark-ui", "minimal", "swiss",
     "editorial", "aurora", "cyber", "terminal", "retro", "pixel",
     "drawn", "spatial",
 ] as const;
+export const designModeIds = [...atlasModeIds, "catalog"] as const;
 export type DesignModeId = (typeof designModeIds)[number];
 export type DesignModeDefinition = {
     id: DesignModeId;
@@ -309,7 +310,7 @@ const mono = '"Cascadia Code", Consolas, "Courier New", "Noto Sans KR", monospac
 const serif = 'Georgia, "Noto Serif KR", serif';
 
 type ModeProfile = [
-    DesignModeId, string, string, string, ColormapId, ThemeTokenMap,
+    (typeof atlasModeIds)[number], string, string, string, ColormapId, ThemeTokenMap,
     Partial<Record<Appearance, Partial<ColorPalette>>>?,
 ];
 const profiles: ModeProfile[] = [
@@ -928,7 +929,7 @@ const profiles: ModeProfile[] = [
     }],
 ];
 
-export const designModes: readonly DesignModeDefinition[] = profiles.map(
+const atlasModes: DesignModeDefinition[] = profiles.map(
     ([id, name, group, description, palette, tokens, colors], index) => ({
         id, name, group, description,
         kind: id === "basic" ? "기본" : id === "material" || id === "fluent"
@@ -959,6 +960,69 @@ export const designModes: readonly DesignModeDefinition[] = profiles.map(
         },
     }),
 );
+
+const catalogMode: DesignModeDefinition = {
+    id: "catalog",
+    name: "Catalog",
+    group: "기본",
+    kind: "시각 스타일",
+    description: "짙은 표면에 은은한 베벨과 청록색 강조를 더한 컴포넌트 카탈로그 스타일",
+    atlasCaseId: null,
+    releaseStatus: "released",
+    appearances: ["light", "dark"],
+    defaultAppearance: "dark",
+    colormaps: allPalettes,
+    recipe: "standard",
+    tokens: {
+        "--radius": "6px",
+        "--panel-radius": "16px",
+        "--heading-weight": "760",
+        "--section-heading-weight": "700",
+        "--motion-fast": "120ms",
+        "--shadow-float": "0 4px 18px rgb(0 0 0 / 15%)",
+        "--panel-shadow": "0 8px 28px rgb(0 0 0 / 18%)",
+        "--type-body-leading": "1.55",
+        "--font-data": '"Pydemia Design JetBrains Mono", "JetBrains Mono", ui-monospace, monospace',
+    },
+    palettes: {
+        light: {
+            "--background": "#f7f5f8",
+            "--foreground": "#19171a",
+            "--surface": "#ffffff",
+            "--surface-subtle": "#efeaf0",
+            "--border": "#d5cdd8",
+            "--muted": "#615a65",
+            "--accent": "#166977",
+            "--accent-foreground": "#ffffff",
+            "--message-user-background": "#d5eef1",
+            "--message-user-foreground": "#17353b",
+            "--focus": "#197482",
+            "--danger": "#a2295e",
+            "--success": "#1b6b55",
+            "--warning": "#87480d",
+        },
+        dark: {
+            "--background": "#0b090c",
+            "--foreground": "#f5f3f6",
+            "--surface": "#19171a",
+            "--surface-subtle": "#242126",
+            "--border": "#3b363e",
+            "--muted": "#aaa3ad",
+            "--accent": "#67d7e6",
+            "--accent-foreground": "#101012",
+            "--message-user-background": "#1e4148",
+            "--message-user-foreground": "#e3f9fc",
+            "--focus": "#8fe9f2",
+            "--danger": "#ffa4c4",
+            "--success": "#79e3c5",
+            "--warning": "#ffbe7d",
+        },
+    },
+    defaultColormap: null,
+    typography: null,
+};
+
+export const designModes: readonly DesignModeDefinition[] = [...atlasModes, catalogMode];
 
 export function isDesignModeId(value: unknown): value is DesignModeId {
     return typeof value === "string"

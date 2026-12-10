@@ -167,7 +167,7 @@ export function DesignModePicker({
                         <h3 id={`${id}-candidate`}>{candidate.name}</h3>
                         <p>{candidate.description}</p>
                         <p>지원 밝기: {candidate.appearances.join(" / ")} · 미리보기: {appearance}</p>
-                        <p>팔레트: {previewSettings.colormap === "design" ? `Design default · ${candidate.defaultColormap?.name ?? "Neutral"}` :
+                        <p>팔레트: {previewSettings.colormap === "design" ? `Design default · ${candidate.defaultColormap?.name ?? (candidate.id === "basic" ? "Neutral" : candidate.name)}` :
                             colormaps.find(({ id }) => id === previewSettings.colormap)?.name}
                             {Object.values(previewSettings.overrides).some((colors) => Object.keys(colors).length) && " · 직접 조정 반영"}</p>
                         {candidate.typography && <p>폰트: {candidate.typography.headline} / {candidate.typography.ui}

@@ -5,7 +5,7 @@ import {
     resolveThemeTokens, writeThemeUrl,
 } from "./design-mode-settings.js";
 
-assert.equal(designModes.length, 21);
+assert.equal(designModes.length, 22);
 assert.equal(releasedDesignModes.some((mode) => mode.id === "basic"), true);
 assert.deepEqual(parseThemeUrl(new URL("https://consumer.test/")).settings,
     defaultThemeSettings);

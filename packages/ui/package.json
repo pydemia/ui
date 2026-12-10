@@ -18,7 +18,8 @@
     "dist",
     "src/styles.css",
     "src/components/flow-canvas.css",
-    "src/design-modes.css"
+    "src/design-modes.css",
+    "src/design-fonts.css"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --platform=neutral --format=esm --packages=external --jsx=automatic --outfile=dist/index.js",

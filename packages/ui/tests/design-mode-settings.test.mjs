@@ -74,10 +74,12 @@ test("accessibility media policies outrank applied inline theme tokens", () => {
     dom.window.close();
 });
 
-test("manifest has 21 unique modes, atlas cases and explicit support", () => {
-    assert.equal(designModes.length, 21);
-    assert.equal(new Set(designModes.map(({ id }) => id)).size, 21);
-    assert.equal(new Set(designModes.slice(1).map(({ atlasCaseId }) => atlasCaseId)).size, 20);
+test("manifest has 22 unique modes, 20 atlas cases and explicit support", () => {
+    assert.equal(designModes.length, 22);
+    assert.equal(new Set(designModes.map(({ id }) => id)).size, 22);
+    const atlasCases = designModes.flatMap(({ atlasCaseId }) => atlasCaseId ?? []);
+    assert.equal(new Set(atlasCases).size, 20);
+    assert.equal(atlasCases.length, 20);
     assert.deepEqual(releasedDesignModes.map(({ id }) => id), designModes.map(({ id }) => id));
     for (const mode of designModes) {
         assert.ok(mode.appearances.includes(mode.defaultAppearance));
@@ -165,6 +167,34 @@ test("URL roundtrip preserves unrelated query, component, hash and input URL", (
     assert.equal(writeThemeUrl(new URL("https://example.test/"), defaultThemeSettings).search, "");
 });
 
+test("an app default applies to bare URLs and preserves explicit Basic URLs", () => {
+    const options = { defaultDesign: "catalog" };
+    const entry = new URL("https://example.test/?component=button#usage");
+    const catalog = parseThemeUrl(entry, options).settings;
+    assert.equal(catalog.design, "catalog");
+    assert.equal(catalog.appearance, "dark");
+    assert.equal(catalog.colormap, "design");
+    assert.equal(writeThemeUrl(entry, catalog, options).href, entry.href);
+    const basicUrl = writeThemeUrl(entry, defaultThemeSettings, options);
+    assert.equal(basicUrl.searchParams.get("design"), "basic");
+    assert.deepEqual(parseThemeUrl(basicUrl, options).settings, defaultThemeSettings);
+    assert.deepEqual(parseThemeUrl(entry).settings, defaultThemeSettings);
+
+    const lightCatalog = { ...catalog, appearance: "light" };
+    const lightUrl = writeThemeUrl(entry, lightCatalog, options);
+    assert.equal(lightUrl.searchParams.get("mode"), "light");
+    assert.deepEqual(parseThemeUrl(lightUrl, options).settings, lightCatalog);
+    const profileUrl = writeThemeUrl(new URL("https://example.test/example/"), lightCatalog);
+    assert.equal(profileUrl.searchParams.get("design"), "catalog");
+    assert.deepEqual(parseThemeUrl(profileUrl).settings, lightCatalog);
+
+    const darkOcean = new URL("https://example.test/?mode=dark&colormap=ocean");
+    const { settings } = parseThemeUrl(darkOcean, options);
+    assert.equal(settings.design, "catalog");
+    assert.equal(settings.appearance, "dark");
+    assert.equal(resolveThemeTokens(settings)["--palette-accent"], paletteTokens.ocean.dark["--accent"]);
+});
+
 test("legacy URL and malformed owned values normalize without injecting CSS", () => {
     const url = new URL("https://example.test/?mode=dark&colormap=ocean&light.accent=%23ABCDEF&dark.focus=red&mode=light");
     const parsed = parseThemeUrl(url);
@@ -197,5 +227,5 @@ test("scope maps redeclare complete Basic shape, semantic aliases and compositio
     assert.equal(tokens["--overlay"], "rgb(0 0 0 / 65%)");
     assert.equal(resolveThemeTokens(value)["--radius"], "0px");
     const profiles = designModes.map((mode) => resolveThemeTokens(resolve({ design: mode.id }), preview));
-    assert.equal(new Set(profiles.map((tokens) => JSON.stringify(tokens))).size, 21);
+    assert.equal(new Set(profiles.map((tokens) => JSON.stringify(tokens))).size, designModes.length);
 });

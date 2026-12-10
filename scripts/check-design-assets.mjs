@@ -25,7 +25,8 @@ const semanticRoles = {
     secondary: "--message-user-background", error: "--danger",
     success: "--success", warning: "--warning", focusRing: "--focus",
 };
-for (const mode of designModes.filter((mode) => mode.id !== "basic")) {
+const atlasModes = designModes.filter((mode) => mode.atlasCaseId !== null);
+for (const mode of atlasModes) {
     assert.ok(mode.defaultColormap && mode.typography);
     for (const appearance of ["light", "dark"]) {
         const project = JSON.parse(await read(`apps/docs/public/colormaps/design/${mode.id}-${appearance}.json`));
@@ -45,4 +46,4 @@ for (const mode of designModes.filter((mode) => mode.id !== "basic")) {
 }
 assert.equal(designModes[0].defaultColormap, null);
 assert.equal(designModes[0].typography, null);
-console.log(`Design assets verified: ${fonts.assets.length} original fonts, 20 palettes and 40 editable Colors projects.`);
+console.log(`Design assets verified: ${fonts.assets.length} original fonts, ${atlasModes.length} Atlas palettes and ${atlasModes.length * 2} editable Colors projects.`);

@@ -143,13 +143,13 @@ test("open dialogs and input values keep identity across theme updates", async (
     const host = dialog.closest("[data-theme-portal]");
     input.value = "user edit";
     await view.render(h(StrictMode, null,
-        h(Preview, { appearance: "dark", design: "glass" })));
+        h(Preview, { appearance: "dark", design: "catalog" })));
     assert.equal(document.querySelector('[role="dialog"]'), dialog);
     assert.equal(dialog.querySelector("input"), input);
     assert.equal(input.value, "user edit");
     assert.equal(dialog.closest("[data-theme-portal]"), host);
     assert.equal(host.dataset.appearance, "dark");
-    assert.equal(host.dataset.design, "glass");
+    assert.equal(host.dataset.design, "catalog");
     assert.equal(document.querySelectorAll("[data-theme-portal]").length, 1);
     await view.unmount();
     assert.equal(document.querySelector('[role="dialog"]'), null);

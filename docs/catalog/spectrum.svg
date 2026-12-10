@@ -1,0 +1,37 @@
+<svg viewBox="0 0 1408 310" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="spectrumGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.82"></stop>
+              <stop offset="18%" stop-color="#8b3ff0" stop-opacity="0.82"></stop>
+              <stop offset="36%" stop-color="#3b5bff" stop-opacity="0.82"></stop>
+              <stop offset="54%" stop-color="#2f9bff" stop-opacity="0.82"></stop>
+              <stop offset="72%" stop-color="#35d6c6" stop-opacity="0.82"></stop>
+              <stop offset="86%" stop-color="#e8dc3a" stop-opacity="0.82"></stop>
+              <stop offset="100%" stop-color="#ff8a2c" stop-opacity="0.82"></stop>
+            </linearGradient>
+          </defs>
+          <!-- 7 fanned spectrum ribbons -->
+          <g fill="none" stroke-linecap="round">
+            <path class="ribbon-path" data-order="3" d="M 0,18 Q 352,138 704,155 Q 1056,138 1408,18" stroke="url(#spectrumGrad)" stroke-width="26"></path>
+            <path class="ribbon-path" data-order="3" d="M 0,18 Q 352,138 704,155 Q 1056,138 1408,18" stroke="#f5f3f6" stroke-width="1" stroke-opacity="0.55"></path>
+
+            <path class="ribbon-path" data-order="2" d="M 0,58 Q 352,144 704,155 Q 1056,144 1408,58" stroke="url(#spectrumGrad)" stroke-width="24"></path>
+            <path class="ribbon-path" data-order="2" d="M 0,58 Q 352,144 704,155 Q 1056,144 1408,58" stroke="#f5f3f6" stroke-width="1" stroke-opacity="0.55"></path>
+
+            <path class="ribbon-path" data-order="1" d="M 0,104 Q 352,150 704,155 Q 1056,150 1408,104" stroke="url(#spectrumGrad)" stroke-width="24"></path>
+            <path class="ribbon-path" data-order="1" d="M 0,104 Q 352,150 704,155 Q 1056,150 1408,104" stroke="#f5f3f6" stroke-width="1" stroke-opacity="0.55"></path>
+
+            <!-- Middle band -->
+            <path class="ribbon-path" data-order="0" d="M 0,158 Q 352,126 704,155 Q 1056,126 1408,158" stroke="url(#spectrumGrad)" stroke-width="26"></path>
+            <path class="ribbon-path" data-order="0" d="M 0,158 Q 352,126 704,155 Q 1056,126 1408,158" stroke="#f5f3f6" stroke-width="1.2" stroke-opacity="0.65"></path>
+
+            <path class="ribbon-path" data-order="1" d="M 0,206 Q 352,162 704,155 Q 1056,162 1408,206" stroke="url(#spectrumGrad)" stroke-width="24"></path>
+            <path class="ribbon-path" data-order="1" d="M 0,206 Q 352,162 704,155 Q 1056,162 1408,206" stroke="#f5f3f6" stroke-width="1" stroke-opacity="0.55"></path>
+
+            <path class="ribbon-path" data-order="2" d="M 0,252 Q 352,172 704,155 Q 1056,172 1408,252" stroke="url(#spectrumGrad)" stroke-width="24"></path>
+            <path class="ribbon-path" data-order="2" d="M 0,252 Q 352,172 704,155 Q 1056,172 1408,252" stroke="#f5f3f6" stroke-width="1" stroke-opacity="0.55"></path>
+
+            <path class="ribbon-path" data-order="3" d="M 0,292 Q 352,184 704,155 Q 1056,184 1408,292" stroke="url(#spectrumGrad)" stroke-width="26"></path>
+            <path class="ribbon-path" data-order="3" d="M 0,292 Q 352,184 704,155 Q 1056,184 1408,292" stroke="#f5f3f6" stroke-width="1" stroke-opacity="0.55"></path>
+          </g>
+        </svg>

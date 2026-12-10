@@ -24,14 +24,14 @@ const {
 const { resolveThemeSettings } = await import("@pydemia/ui");
 const settings = (input) => resolveThemeSettings(input, { allowUnreleased: true }).settings;
 
-async function mount(url = "https://ui.example/") {
+async function mount(url = "https://ui.example/", options = { allowUnreleased: true }) {
     window.history.replaceState({}, "", url);
     const container = document.createElement("div");
     document.body.append(container);
     const root = createRoot(container);
     let api;
     function Probe() {
-        api = useThemeController({ allowUnreleased: true });
+        api = useThemeController(options);
         return h("input", { "aria-label": "Business draft", defaultValue: "initial" });
     }
     await act(async () => root.render(h(Probe)));
@@ -79,6 +79,32 @@ test("bare entry and explicit shared URL take precedence over saved profiles", a
     assert.equal(new URL(window.location.href).searchParams.get("component"), "input");
     assert.equal(window.location.hash, "#tokens");
     await shared.close();
+});
+
+test("Catalog defaults to dark while explicit light and Basic survive navigation", async () => {
+    const mounted = await mount("https://ui.example/?component=button", { defaultDesign: "catalog" });
+    try {
+        assert.equal(mounted.api.settings.design, "catalog");
+        assert.equal(mounted.api.settings.appearance, "dark");
+        assert.equal(window.location.search, "?component=button");
+        await mounted.change((api) => api.setAppearance("light"));
+        assert.equal(new URL(window.location.href).searchParams.get("mode"), "light");
+        const lightUrl = window.location.href;
+        await mounted.change((api) => api.commitDesign("basic"));
+        assert.equal(new URL(window.location.href).searchParams.get("design"), "basic");
+        await act(async () => {
+            window.history.replaceState({}, "", lightUrl);
+            window.dispatchEvent(new Event("popstate"));
+        });
+        assert.equal(mounted.api.settings.design, "catalog");
+        assert.equal(mounted.api.settings.appearance, "light");
+        await mounted.change((api) => api.resetTheme());
+        assert.equal(mounted.api.settings.design, "catalog");
+        assert.equal(mounted.api.settings.appearance, "dark");
+        assert.equal(window.location.search, "?component=button");
+    } finally {
+        await mounted.close();
+    }
 });
 
 test("design commits preserve business node and restore saved profile on explicit selection", async () => {

@@ -3,7 +3,7 @@ import type { Appearance, ColorPalette, DesignModeId } from './design-modes';
 export type DesignDefaultColormap = { id: string; name: string; harmony: string; seeds: readonly string[]; swatches: Record<Appearance, readonly string[]>; colors: Record<Appearance, ColorPalette>; source: { atlasSha256: string; generator: string; colorsCommit: string }; reason: string };
 
 /** Generated from research/design-default-colormaps.json; no runtime Colors dependency. */
-export const designDefaultColormaps: Record<Exclude<DesignModeId, 'basic'>, DesignDefaultColormap> = {
+export const designDefaultColormaps: Record<Exclude<DesignModeId, 'basic' | 'catalog'>, DesignDefaultColormap> = {
     "glass": {
         "id": "atlas-glass",
         "name": "Prismatic Glass",

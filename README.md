@@ -11,6 +11,20 @@ component breadth를 제공하지는 않습니다.
 
 ## 시작하기
 
+문서 홈의 **Playground**에서 알림 폼, 문서 검토 상태, 색상과 강도, 작업 공간 설정을 조작할 수 있습니다. 각 예제 아래의 링크는 사용한 컴포넌트의 코드와 설치 명령으로 연결됩니다. **Component library**는 이름·용도 검색과 분류 필터를 제공합니다.
+
+같은 디자인을 앱의 일부에 적용하려면 테마 스타일을 불러온 뒤 해당 영역을 `ThemeScope`로 감쌉니다. Catalog의 기본 밝기는 Dark이며 `appearance: "light"`로 밝은 표면을 선택할 수 있습니다.
+
+```tsx
+import { ThemeScope } from "@pydemia/ui";
+import "@pydemia/ui/styles.css";
+import "@pydemia/ui/design-modes.css";
+
+<ThemeScope settings={{ design: "catalog" }}>
+    <PreferencesForm />
+</ThemeScope>
+```
+
 ### Pyd Monotone 아이콘
 
 문서의 **Foundation → Monotone Icons**에서 기능성 아이콘 39개를 이름·뜻으로
@@ -121,7 +135,7 @@ SHA-256으로 기록합니다. `registry:check`는
 Design mode는 기존 컴포넌트의 형태·밝기·팔레트를 함께 설정합니다.
 PRISM은 별도 profile을 유지합니다. 일반 앱은 `releasedDesignModes`에서
 선택하고 `resolveThemeSettings`의 기본 출시 검사를 사용합니다.
-Basic과 atlas 20종을 합친 21종을 지원합니다. 18종은 Light/Dark,
+Basic, Catalog와 atlas 20종을 합친 22종을 지원합니다. 19종은 Light/Dark,
 Dark UI·Cyberpunk·Terminal은 Dark를 지원합니다.
 지원 목록과 후속 수동 환경 검수 범위는 [Design modes](research/design-modes.md)에 있습니다.
 `allowUnreleased`는 내부 검수용이며 제품 사용 코드에 추가하지 않습니다.
@@ -302,7 +316,7 @@ Badge에서 이 경로를 확인했습니다. [shadcn CLI 옵션](https://ui.sha
 Violet을 선택하거나 각 색을 `#RRGGBB`로 조정할 수 있습니다. 조정값은 현재
 light/dark 모드에 따로 적용되며 현재 설정은 URL에 포함됩니다. 디자인별
 팔레트와 직접 조정값은 명시적으로 디자인을 다시 선택할 때 복원합니다.
-설정 없는 첫 방문은 Basic·Light·Neutral입니다. 저장소에 접근할 수 없으면
+카탈로그 첫 방문에는 Catalog의 기본 다크 팔레트를 사용합니다. 저장소에 접근할 수 없으면
 현재 탭에서 계속하고 안내를 표시합니다. 조합 예시의 iframe에도 적용되고,
 「전체 화면으로 열기」 링크에는 현재 선택이 담깁니다.
 

@@ -32,7 +32,7 @@ export function useThemeController(options: ThemeResolutionOptions = {}) {
         const computed = getComputedStyle(document.documentElement);
         setValues(Object.fromEntries(colorTokens.map(({ token }) => [token, computed.getPropertyValue(token).trim()])));
         return clean;
-    }, [settings, options.allowUnreleased]);
+    }, [settings, options.allowUnreleased, options.defaultDesign]);
 
     useLayoutEffect(() => {
         const handleHistory = () => {
@@ -47,7 +47,7 @@ export function useThemeController(options: ThemeResolutionOptions = {}) {
         if (profiles.issue) setNotice((value) => [value, profiles.issue].filter(Boolean).join(" "));
         window.addEventListener("popstate", handleHistory);
         return () => window.removeEventListener("popstate", handleHistory);
-    }, [options.allowUnreleased]);
+    }, [options.allowUnreleased, options.defaultDesign]);
 
     function normalizeUrl(value: ThemeSettings) {
         const url = writeThemeUrl(new URL(window.location.href), value, options);

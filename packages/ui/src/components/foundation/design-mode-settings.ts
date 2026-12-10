@@ -1,11 +1,14 @@
 import {
     basicDocumentTokens, basicShapeTokens, colorTokens, colormaps,
     getDesignMode, isDesignModeId, paletteTokens,
-    type Appearance, type ColorOverrides, type ColorToken,
+    type Appearance, type ColorOverrides, type ColorToken, type DesignModeId,
     type PaletteId, type ThemeSettings, type ThemeTokenMap,
 } from "./design-modes";
 
-export type ThemeResolutionOptions = { allowUnreleased?: boolean };
+export type ThemeResolutionOptions = {
+    allowUnreleased?: boolean;
+    defaultDesign?: DesignModeId;
+};
 export type ThemeResolution = { settings: ThemeSettings; issues: string[] };
 export const defaultThemeSettings: ThemeSettings = Object.freeze({
     version: 1, design: "basic", appearance: "light", colormap: "neutral",
@@ -35,9 +38,13 @@ export function resolveThemeSettings(
             issues: ["Unsupported settings version."],
         };
     }
-    let design = isDesignModeId(source.design) ? source.design : "basic";
-    if (source.design !== undefined && !isDesignModeId(source.design)) {
+    let design: DesignModeId = "basic";
+    if (isDesignModeId(source.design)) {
+        design = source.design;
+    } else if (source.design !== undefined) {
         issues.push("Unknown design; using Basic.");
+    } else if (isDesignModeId(options.defaultDesign)) {
+        design = options.defaultDesign;
     }
     if (!options.allowUnreleased && getDesignMode(design).releaseStatus !== "released") {
         issues.push("Unreleased design; using Basic.");
@@ -133,8 +140,11 @@ export function writeThemeUrl(
     for (const key of [...next.searchParams.keys()]) {
         if (ownedKey(key)) next.searchParams.delete(key);
     }
-    if (value.design !== "basic") next.searchParams.set("design", value.design);
-    if (value.appearance !== "light") next.searchParams.set("mode", value.appearance);
+    if (value.design !== (options.defaultDesign ?? "basic")) {
+        next.searchParams.set("design", value.design);
+    }
+    const defaultAppearance = getDesignMode(value.design).defaultAppearance;
+    if (value.appearance !== defaultAppearance) next.searchParams.set("mode", value.appearance);
     const defaultPalette = value.design === "basic" ? "neutral" : "design";
     if (value.colormap !== defaultPalette) next.searchParams.set("colormap", value.colormap);
     for (const appearance of appearances) {
