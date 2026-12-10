@@ -1,0 +1,56 @@
+:root {
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+  color: #252521;
+  background: #f5f3ed;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .24em; }
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+.skip:not(:focus) { position: absolute; clip-path: inset(50%); }
+.skip:focus { position: fixed; z-index: 2; background: white; padding: .75rem; }
+.masthead { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 4vw, 4.25rem); border-bottom: 1px solid #cbc9c1; }
+.masthead a, .catalog-nav a { text-decoration: none; }
+.masthead a:hover, .catalog-nav a:hover { text-decoration: underline; }
+.masthead > a:last-child { font-size: .875rem; }
+.wordmark { letter-spacing: -.05em; font-size: 1.25rem; }
+.wordmark b { font-weight: 750; }
+#demo { max-width: 90rem; margin-inline: auto; }
+.catalog-workspace { --pyd-studio-rail-width: clamp(11rem, 17vw, 14rem); --pyd-studio-gap: clamp(1.5rem, 4vw, 4.25rem); padding: 2.5rem clamp(1rem, 4vw, 4.25rem) 4rem; }
+.catalog-nav { align-self: start; position: sticky; top: 1rem; padding-inline-start: 0; }
+.catalog-nav h2 { margin: 0 0 .5rem; font-size: .875rem; color: #5e5c56; }
+.catalog-nav a { padding: .4rem .65rem; border-radius: .35rem; font-size: .94rem; }
+.catalog-title { margin: 0; font: 500 clamp(3.25rem, 7.4vw, 7rem)/.92 Georgia, "Times New Roman", serif; letter-spacing: -.075em; }
+.catalog-intro { margin: .95rem 0 2rem; color: #55534e; }
+.examples { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1.25rem; align-items: start; }
+.specimen { min-width: 0; padding: 1.25rem; background: #fffefa; border: 1px solid #d4d1c8; border-radius: 1.25rem; }
+.specimen h2 { margin: 0 0 1rem; font-size: 1.12rem; }
+.conversation-demo { grid-column: 1 / -1; }
+.conversation-demo [data-pyd-slot=stream] { min-height: 2rem; max-height: 10rem; }
+.conversation-demo [data-pyd-slot=stream] p { margin: 0 0 .75rem; padding-inline-start: .875rem; border-inline-start: 2px solid #c4b7a3; }
+.conversation-demo textarea { display: block; min-height: 3rem; }
+.conversation-demo [data-pyd-slot=actions] { justify-content: space-between; }
+.hint, .task-count { color: #605e57; font-size: .82rem; }
+.action { padding: .45rem 1rem; border-radius: 2rem; background: #252521; color: white; border: 0; }
+.task-demo [data-pyd-v2=task] { padding-inline: .5rem; }
+.task-demo input { width: 1rem; height: 1rem; accent-color: #376697; }
+.task-demo [data-pyd-slot=body] button { background: none; color: inherit; border: none; padding: .2rem; text-align: start; }
+.task-demo [data-pyd-slot=meta] { font-size: .82rem; }
+.nodes { display: flex; flex-wrap: wrap; gap: .625rem; margin-bottom: 1rem; }
+.nodes [data-pyd-v2=graph-node] { flex: 1; }
+.nodes [data-pyd-slot=meta] { font-size: .78rem; }
+.graph-demo [data-pyd-v2=inspector] { background: #f5f3ed; gap: .6rem; padding: 1rem; }
+.sources { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.5rem; font-size: .9rem; }
+@media (max-width: 48rem) {
+  .catalog-workspace { padding-top: .5rem; }
+  .catalog-nav { position: static; gap: .35rem; }
+  .catalog-nav h2 { display: none; }
+  .catalog-nav a { padding: .5rem .4rem; }
+  .catalog-title { margin-top: .5rem; }
+  .examples { grid-template-columns: minmax(0, 1fr); }
+  .specimen { padding: 1rem; }
+}
