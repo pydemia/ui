@@ -6,4 +6,6 @@ docs/r/releases/** text eol=lf
 registry/releases/** text eol=lf
 *.pdf binary
 apps/docs/public/prism/fonts/LICENSE.txt whitespace=-blank-at-eol
+registry/v2/** text eol=lf
+docs/r/v2/** text eol=lf
 docs/prism/fonts/LICENSE.txt whitespace=-blank-at-eol

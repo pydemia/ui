@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "pydemia-ui-studio-v2",
+  "homepage": "https://ui.pydemia.ai",
+  "items": [
+    {
+      "name": "studio",
+      "type": "registry:block",
+      "title": "Studio workspace",
+      "description": "Navigation rail, conversation and composer, task list, graph node, and inspector with a shared HTML slot contract.",
+      "files": [
+        { "path": "registry/v2/studio.css", "type": "registry:file", "target": "components/studio-v2/studio.css" },
+        { "path": "registry/v2/studio.mjs", "type": "registry:file", "target": "components/studio-v2/studio.mjs" },
+        { "path": "registry/v2/studio.tsx", "type": "registry:file", "target": "components/studio-v2/studio.tsx" }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { buildStudioRegistry } from "./build-studio-registry.mjs";
 
 function run(args) {
     const npmCli = process.env.npm_execpath;
@@ -16,6 +17,7 @@ await rm("apps/profile-demo/dist/r", { recursive: true, force: true });
 await cp("apps/profile-demo/dist", "apps/docs/public/examples/profile", { recursive: true });
 await rm("apps/docs/public/r", { recursive: true, force: true });
 await cp("apps/profile-demo/public/r", "apps/docs/public/r", { recursive: true });
+await buildStudioRegistry("apps/docs/public/r/v2");
 if (existsSync("registry/releases")) {
     await cp("registry/releases", "apps/docs/public/r/releases", {
         recursive: true,
