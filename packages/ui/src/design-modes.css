@@ -705,7 +705,7 @@
 [data-design="drawn"] { --schedule-grid: color-mix(in srgb, var(--foreground) 20%, transparent); --schedule-cell-fill: color-mix(in srgb, var(--accent) 5%, var(--surface)); --schedule-bar-radius: 4px 8px 5px 3px; }
 
 @scope ([data-design]:not([data-design="basic"])) to ([data-design]) {
-  :where([data-ui="tree"]:not([data-embedded]), [data-ui="tree-nav"], [data-ui="side-nav"], [data-ui="anchor-nav"], [data-ui="calendar"], [data-ui="calendar-scheduler"], [data-ui="gantt"], [data-ui="calendar-heatmap"][data-appearance="panel"]) {
+  :where([data-ui="tree"]:not([data-embedded]), [data-ui="tree-nav"], [data-ui="anchor-nav"], [data-ui="calendar"], [data-ui="calendar-scheduler"], [data-ui="gantt"], [data-ui="calendar-heatmap"][data-appearance="panel"]) {
     border: var(--border-width) var(--panel-border-style) var(--border);
     border-radius: var(--panel-radius-material);
     background-color: var(--navigation-fill);
@@ -774,6 +774,10 @@
   :where([data-slot="nav-link"][data-variant="filled"][aria-current], [data-ui="tree-nav"][data-variant="filled"] [data-slot="tree-nav-link"][aria-current], [data-ui="bottom-nav"][data-appearance="dock"] [data-slot="nav-link"][aria-current]) {
     background-color: var(--accent);
     color: var(--accent-foreground);
+  }
+  :where([data-ui="side-nav"]) :where([data-slot="nav-link"][data-variant="filled"][aria-current]) {
+    background-image: none;
+    box-shadow: none;
   }
   :where([data-slot="nav-menu-link"]) { padding-inline: 12px; }
   :where([data-ui="menubar"]) {

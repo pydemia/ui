@@ -51,7 +51,7 @@ function Sidebar({
     items,
     sections,
     side = "left",
-    linkVariant = "rail",
+    linkVariant = "filled",
     collapsed,
     defaultCollapsed = false,
     resizable = true,
@@ -151,7 +151,7 @@ function Sidebar({
             const headingId = `${navId}-${mobile ? "mobile" : "desktop"}-${index}`;
             return (
                 <div key={section.id} role="group" aria-labelledby={headingId}
-                    className={cn("grid gap-1", index > 0 && "mt-2 border-t border-border pt-2")}>
+                    className={cn("grid gap-1", index > 0 && "mt-2 pt-2")}>
                     <h3 id={headingId} className={cn(
                         "m-0 px-3 pb-1 pt-2 text-xs font-semibold text-muted",
                         compact && "sr-only",
@@ -169,18 +169,17 @@ function Sidebar({
             <aside ref={resize.panelRef}
                 style={resizable && !isCollapsed ? resize.style : undefined}
                 className={cn(
-                "relative hidden min-h-0 shrink-0 flex-col border-border " +
+                "relative hidden min-h-0 shrink-0 flex-col " +
                 "bg-surface-subtle text-foreground " +
                 "transition-[width] duration-[var(--motion-fast)] " +
                 "motion-reduce:transition-none @3xl:flex",
                 isCollapsed ? "w-16" : resizable ? "w-[var(--sidebar-width)]" : "w-56",
                 resize.handle.dragging && "transition-none",
-                side === "left" ? "border-r" : "border-l",
                 side === "right" && "order-last",
                 className,
             )} data-ui="sidebar">
                 <div data-slot="surface-header" className={cn(
-                    "flex min-h-14 items-center gap-2 border-b border-border p-2",
+                    "flex min-h-14 items-center gap-2 p-2",
                     isCollapsed ? "justify-center" : "justify-between",
                 )}>
                     {!isCollapsed && (
@@ -216,10 +215,9 @@ function Sidebar({
                         </Button>
                     </DrawerTrigger>
                     <DrawerContent side={side}
-                        className="flex w-[min(20rem,calc(100vw-2rem))] flex-col p-0">
+                        className="flex w-[min(20rem,calc(100vw-2rem))] flex-col border-0 p-0">
                         <div data-slot="surface-header" className={
-                            "flex items-center justify-between gap-2 " +
-                            "border-b border-border p-[var(--space-3)]"
+                            "flex items-center justify-between gap-2 p-[var(--space-3)]"
                         }>
                             <DrawerTitle className="text-sm font-semibold">
                                 {label}

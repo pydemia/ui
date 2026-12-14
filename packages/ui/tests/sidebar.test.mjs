@@ -43,8 +43,8 @@ test("collapsed sections keep group and link names; flat items still work", () =
 });
 
 test("link variant styles current items without changing navigation semantics", () => {
-    const rail = renderSidebar();
-    const filled = renderSidebar({ linkVariant: "filled", collapsed: true });
+    const rail = renderSidebar({ linkVariant: "rail" });
+    const filled = renderSidebar({ collapsed: true });
 
     assert.match(rail, /data-variant="rail"[^>]*href="\/overview"/);
     assert.match(filled, /data-variant="filled"[^>]*href="\/overview"/);

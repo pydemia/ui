@@ -15,7 +15,8 @@ button:disabled { opacity: .55; cursor: default; }
 .skip:focus { position: fixed; z-index: 2; background: white; padding: .75rem; }
 .masthead { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 4vw, 4.25rem); border-bottom: 1px solid #cbc9c1; }
 .masthead a, .catalog-nav a { text-decoration: none; }
-.masthead a:hover, .catalog-nav a:hover { text-decoration: underline; }
+.masthead a:hover { text-decoration: underline; }
+.catalog-nav a:hover { background: var(--_selected); }
 .masthead > a:last-child { font-size: .875rem; }
 .wordmark { letter-spacing: -.05em; font-size: 1.25rem; }
 .wordmark b { font-weight: 750; }

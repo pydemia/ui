@@ -125,14 +125,14 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mon
 .theme-button { width: 35px; height: 35px; margin-left: 7px; display: grid; place-items: center; border: 0; border-radius: 4px; color: var(--foreground); background: var(--surface); }
 .theme-button:hover { background: var(--surface-subtle); }
 .layout { max-width: 1560px; min-height: calc(100vh - 68px); margin: 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr); }
-.sidebar { position: relative; width: var(--sidebar-width, 238px); border-right: 1px solid var(--border); background: var(--docs-rail); }
+.sidebar { position: relative; width: var(--sidebar-width, 238px); background: var(--docs-rail); }
 .sidebar-inner { position: sticky; top: 68px; padding: 31px 15px 28px 25px; max-height: calc(100vh - 68px); overflow-y: auto; }
 .sidebar-overview, .sidebar-lower a { display: block; padding: 10px 12px; font-size: 14px; font-weight: 550; }
 .sidebar-label { margin: 24px 12px 9px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
-.sidebar-item { width: 100%; display: block; border: 0; border-left: 2px solid transparent; border-radius: 0 4px 4px 0; background: transparent; padding: 9px 12px; text-align: left; color: var(--muted); font-size: 14px; }
+.sidebar-item { width: 100%; display: block; border: 0; border-radius: 4px; background: transparent; padding: 9px 12px; text-align: left; color: var(--muted); font-size: 14px; }
 .sidebar-item:hover { color: var(--foreground); background: var(--surface-subtle); }
-.sidebar-item.selected { color: var(--accent); border-left-color: var(--accent); background: var(--docs-tint); font-weight: 650; }
-.sidebar-lower { margin-top: 25px; padding-top: 17px; border-top: 1px solid var(--border); }
+.sidebar-item.selected { color: var(--accent); background: var(--docs-tint); font-weight: 650; }
+.sidebar-lower { margin-top: 25px; padding-top: 17px; }
 .main-content { min-width: 0; max-width: 1240px; padding: 0 clamp(24px, 4.7vw, 80px); margin: 0 auto; }
 .intro { padding: 53px 0 42px; border-bottom: 1px solid var(--border); scroll-margin-top: 90px; }
 .eyebrow, .section-index, .panel-caption, .meta-label { font-size: 11px; font-weight: 700; letter-spacing: .105em; }
@@ -218,7 +218,6 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mon
     backdrop-filter: none;
 }
 .theme-notice { margin: 16px 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-size: 14px; }
-:root[data-design]:not([data-design="basic"]) .sidebar-item.selected { border-left-color: transparent; }
 :root[data-design]:not([data-design="basic"]) .topbar {
     background: var(--chrome-fill);
     backdrop-filter: var(--surface-filter);
@@ -264,9 +263,7 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mon
 :root[data-design="spatial"] .sidebar {
     margin-top: 24px;
     align-self: start;
-    border: 1px solid color-mix(in srgb, var(--surface) 70%, var(--border));
     border-radius: var(--panel-radius);
-    box-shadow: var(--panel-shadow);
 }
 :root[data-design="material"] .sidebar-item {
     border-radius: var(--navigation-radius);
@@ -278,18 +275,15 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mon
     border-radius: var(--navigation-radius);
     margin-bottom: 10px;
     padding: 12px 14px;
-    background: var(--surface-fill);
-    box-shadow: var(--control-decoration);
+    background: var(--tile-fourth-fill);
 }
-:root[data-design="clay"] .sidebar-item.selected { background: var(--tile-fourth-fill); }
 :root[data-design="glass"] .doc-section { background: var(--surface); backdrop-filter: none; }
 :root[data-design="editorial"] :is(.intro p, .section-lead > p, .usage-columns p) { max-width: 68ch; line-height: 1.75; }
 :root[data-design="drawn"] .eyebrow-line { width: 40px; height: 10px; background: none; border-bottom: 2px solid var(--border); border-radius: 45% 60% 30% 55%; rotate: -5deg; }
 :root[data-design="drawn"] .intro h1 { font-style: italic; }
 :root[data-design="neumorphic"] .sidebar-item.selected {
     border-radius: var(--radius);
-    background: var(--background);
-    box-shadow: var(--field-decoration);
+    background: var(--docs-tint);
 }
 :root[data-design="clay"] .intro-meta span {
     padding: 10px 15px;
@@ -497,7 +491,7 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mon
 .footer { display: flex; justify-content: space-between; gap: 12px; padding: 28px 0 52px; color: var(--muted); font-size: 12px; }
 .footer a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1200px) { .main-content { padding-inline: 32px; } .intro-count { display: none; } .component-grid { grid-template-columns: 1fr; } .colormap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .preview-panel { border-right: 0; border-bottom: 1px solid var(--border); } .preview-stage { min-height: 250px; } .docs-snippet pre { min-height: 150px; } }
-@media (max-width: 850px) { .layout { display: block; } .docs-sidebar-resize { display: none; } .sidebar { width: auto; position: sticky; top: 68px; z-index: 10; border-right: 0; border-bottom: 1px solid var(--border); } .sidebar-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; max-height: none; padding: 8px 18px; white-space: nowrap; } .sidebar-overview, .sidebar-lower, .sidebar-label { display: none; } .sidebar-item { width: auto; flex: none; border-left: 0; border-bottom: 2px solid transparent; border-radius: 3px; } .sidebar-item.selected { border-left: 0; border-bottom-color: var(--accent); } .doc-section { scroll-margin-top: 145px; } .intro { scroll-margin-top: 145px; } }
+@media (max-width: 850px) { .layout { display: block; } .docs-sidebar-resize { display: none; } .sidebar { width: auto; position: sticky; top: 68px; z-index: 10; } .sidebar-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; max-height: none; padding: 8px 18px; white-space: nowrap; } .sidebar-overview, .sidebar-lower, .sidebar-label { display: none; } .sidebar-item { width: auto; flex: none; border-radius: 3px; } .doc-section { scroll-margin-top: 145px; } .intro { scroll-margin-top: 145px; } }
 @media (max-width: 850px) {
     /* Preview height changes must not shift the page while choosing an item. */
     .main-content { overflow-anchor: none; }

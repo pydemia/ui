@@ -142,7 +142,7 @@ export function SidebarResizeHandle({
       data-dragging={dragging || undefined}
       className={[
         "absolute inset-y-0 z-10 w-3 touch-none cursor-col-resize select-none",
-        "before:absolute before:inset-y-0 before:w-px before:bg-border before:content-['']",
+        "before:absolute before:inset-y-0 before:w-px before:bg-transparent before:content-['']",
         "hover:before:w-0.5 hover:before:bg-accent data-[dragging=true]:before:w-0.5 data-[dragging=true]:before:bg-accent",
         "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
         side === "left" ? "right-0 before:right-0" : "left-0 before:left-0",

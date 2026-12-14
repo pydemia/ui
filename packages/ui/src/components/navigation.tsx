@@ -21,7 +21,7 @@ type SideNavLinkProps = ComponentProps<"a"> & {
 };
 
 function SideNavLink({
-    variant = "rail",
+    variant = "filled",
     className,
     ...props
 }: SideNavLinkProps) {

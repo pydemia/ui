@@ -381,7 +381,7 @@ function NavigationPreview() {
     >("surface");
     const [sideVariant, setSideVariant] = useState<
         "rail" | "filled"
-    >("rail");
+    >("filled");
     const [bottomAppearance, setBottomAppearance] = useState<
         "bar" | "dock"
     >("bar");
@@ -2935,7 +2935,7 @@ function SidebarPreview() {
     const [active, setActive] = useState("overview");
     const [side, setSide] = useState<"left" | "right">("left");
     const [grouped, setGrouped] = useState(false);
-    const [linkVariant, setLinkVariant] = useState<"rail" | "filled">("rail");
+    const [linkVariant, setLinkVariant] = useState<"rail" | "filled">("filled");
     const items = [
         { id: "overview", label: "개요", href: "#components",
             icon: <Gauge size={16} />, current: active === "overview" },
