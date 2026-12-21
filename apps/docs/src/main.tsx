@@ -20,6 +20,7 @@ import { ComponentGuidePanel } from "./component-guides";
 import { useThemeController } from "./theme/controller";
 import { useProfileBridge } from "./theme/profile-bridge";
 import { DesignModePicker } from "./components/design-mode-picker";
+import { CatalogSidebarMenu, sidebarGroups } from "./components/catalog-sidebar-menu";
 import "@pydemia/ui/design-modes.css";
 import "./styles.css";
 
@@ -76,22 +77,6 @@ function contrastRatio(first: string, second: string) {
     return (brighter + 0.05) / (darker + 0.05);
 }
 
-const categoryOrder = [
-    "Foundation", "Framework", "Navigation", "Workflow", "Layout", "Content",
-    "Actions", "Inputs",
-    "Selection", "Date & time", "Overlays", "Feedback",
-    "Data display", "Data & analytics", "File & media",
-    "Developer tools", "AI & agent",
-];
-const sidebarCategories = [...new Set(catalog.map((entry) => entry.category))]
-    .sort((first, second) => {
-        const firstIndex = categoryOrder.indexOf(first);
-        const secondIndex = categoryOrder.indexOf(second);
-        const firstRank = firstIndex < 0 ? Infinity : firstIndex;
-        const secondRank = secondIndex < 0 ? Infinity : secondIndex;
-        return firstRank - secondRank || first.localeCompare(second);
-    });
-
 function App() {
     const [selectedId, setSelectedId] = useState(() => {
         const fromUrl = new URLSearchParams(window.location.search).get("component");
@@ -99,7 +84,7 @@ function App() {
     });
     const [menuCategory, setMenuCategory] = useState(() =>
         catalog.find((entry) => entry.id === selectedId)?.category ??
-        sidebarCategories[0],
+        sidebarGroups[0].category,
     );
     const [componentMenuOpen, setComponentMenuOpen] = useState(false);
     const theme = useThemeController(pageThemeOptions);
@@ -126,7 +111,7 @@ function App() {
         (colors) => Object.keys(colors).length > 0,
     );
     const selected = catalog.find((entry) => entry.id === selectedId)!;
-    const menuItems = catalog.filter((entry) => entry.category === menuCategory);
+    const menuItems = sidebarGroups.find(group => group.category === menuCategory)!.entries;
     const record = provenance.items.find((item) => item.name === `pyd-${selectedId}`)!;
     const implementationUrl = record.source.upstream ??
         `https://github.com/pydemia/ui/blob/main/packages/ui/src/components/${selected.id}.${selected.id === "monotone-icons" ? "ts" : "tsx"}`;
@@ -307,15 +292,14 @@ function App() {
                                 sideOffset={10} aria-label="Components">
                                 <div className="component-menu-categories"
                                     role="group" aria-label="컴포넌트 분류">
-                                    {sidebarCategories.map((category) => (
+                                    {sidebarGroups.map(({ category, entries }) => (
                                         <button key={category} type="button"
                                             aria-current={menuCategory === category
                                                 ? "true" : undefined}
                                             onClick={() => setMenuCategory(category)}>
                                             <span>{category}</span>
                                             <span className="component-menu-count">
-                                                {catalog.filter((entry) =>
-                                                    entry.category === category).length}
+                                                {entries.length}
                                             </span>
                                         </button>
                                     ))}
@@ -365,41 +349,24 @@ function App() {
             <div className="layout">
                 <aside ref={sidebarResize.panelRef} style={sidebarResize.style}
                     id="catalog-sidebar" className="sidebar" aria-label="컴포넌트 목록">
-                    <div className="sidebar-inner" ref={sidebarInner}>
-                        <a href="#overview" className="sidebar-overview">Overview</a>
-                        {sidebarCategories.map((category) => (
-                            <div key={category}>
-                                <p className="sidebar-label">{category}</p>
-                                {catalog.filter((entry) => entry.category === category)
-                                    .map((entry) =>
-                                        <button
-                                            key={entry.id}
-                                            type="button"
-                                            aria-current={entry.id === selectedId ? "page" : undefined}
-                                            className={`sidebar-item${entry.id === selectedId ? " selected" : ""}`}
-                                            onPointerDown={() => captureMobilePointerScroll(entry.id)}
-                                            onPointerCancel={() => { pointerScroll.current = null; }}
-                                            onClick={(event) => {
-                                                if (event.detail === 0) pointerScroll.current = null;
-                                                const mobile = window.matchMedia(
-                                                    "(max-width: 850px)",
-                                                ).matches;
-                                                // A pointer focus can scroll the page after selection.
-                                                if (mobile &&
-                                                    pointerScroll.current?.id === entry.id) {
-                                                    event.currentTarget.blur();
-                                                }
-                                                selectComponent(
-                                                    entry.id, !mobile,
-                                                );
-                                            }}>
-                                            {entry.name}
-                                        </button>,
-                                    )}
-                            </div>
-                        ))}
-                        <div className="sidebar-lower"><a href="#colormap">Colormap</a><a href="#tokens">Design tokens</a><a href="#examples">Profile example</a><a href="#analytics-example">Operations workspace</a><a href="#review-example">Review workspace</a><a href="#intake-example">Intake workspace</a><a href="#installation">Using the source</a></div>
-                    </div>
+                    <CatalogSidebarMenu scrollRef={sidebarInner} renderItem={entry => (
+                        <button key={entry.id} type="button"
+                            aria-current={entry.id === selectedId ? "page" : undefined}
+                            className={`sidebar-item${entry.id === selectedId ? " selected" : ""}`}
+                            onPointerDown={() => captureMobilePointerScroll(entry.id)}
+                            onPointerCancel={() => { pointerScroll.current = null; }}
+                            onClick={event => {
+                                if (event.detail === 0) pointerScroll.current = null;
+                                const mobile = window.matchMedia("(max-width: 850px)").matches;
+                                // A pointer focus can scroll the page after selection.
+                                if (mobile && pointerScroll.current?.id === entry.id) {
+                                    event.currentTarget.blur();
+                                }
+                                selectComponent(entry.id, !mobile);
+                            }}>
+                            {entry.name}
+                        </button>
+                    )} />
                     <SidebarResizeHandle {...sidebarResize.handle} className="docs-sidebar-resize"
                         label="컴포넌트 목록 너비" controls="catalog-sidebar" />
                 </aside>

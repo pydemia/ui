@@ -126,13 +126,25 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mon
 .theme-button:hover { background: var(--surface-subtle); }
 .layout { max-width: 1560px; min-height: calc(100vh - 68px); margin: 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr); }
 .sidebar { position: relative; width: var(--sidebar-width, 238px); background: var(--docs-rail); }
-.sidebar-inner { position: sticky; top: 68px; padding: 31px 15px 28px 25px; max-height: calc(100vh - 68px); overflow-y: auto; }
+.sidebar-panel { position: sticky; top: 68px; display: flex; flex-direction: column; max-height: calc(100dvh - 68px); }
+.sidebar-filter { display: flex; align-items: center; flex: none; gap: 7px; min-height: 38px; margin: 18px 15px 4px 25px; padding-inline: 9px 4px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.sidebar-filter:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+.sidebar-filter svg { flex: none; }
+.sidebar-filter input { flex: 1; min-width: 0; width: 100%; padding-block: 6px; border: 0; outline: 0; color: var(--foreground); background: transparent; font-size: 14px; }
+.sidebar-filter input::placeholder { color: var(--muted); }
+.sidebar-filter input::-webkit-search-cancel-button { display: none; }
+.sidebar-filter button { display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius); }
+.sidebar-filter button:hover { color: var(--foreground); background: var(--surface-subtle); }
+.sidebar-filter button:focus-visible { outline: 2px solid var(--focus); }
+.sidebar-inner { padding: 6px 15px 28px 25px; overflow-y: auto; }
+.sidebar-empty { margin: 0; padding: 10px 12px; color: var(--muted); font-size: 14px; }
 .sidebar-overview, .sidebar-lower a { display: block; padding: 10px 12px; font-size: 14px; font-weight: 550; }
 .sidebar-label { margin: 24px 12px 9px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
 .sidebar-item { width: 100%; display: block; border: 0; border-radius: 4px; background: transparent; padding: 9px 12px; text-align: left; color: var(--muted); font-size: 14px; }
 .sidebar-item:hover { color: var(--foreground); background: var(--surface-subtle); }
 .sidebar-item.selected { color: var(--accent); background: var(--docs-tint); font-weight: 650; }
 .sidebar-lower { margin-top: 25px; padding-top: 17px; }
+.sidebar-inner[data-filtered] .sidebar-lower { margin: 0; padding: 0; }
 .main-content { min-width: 0; max-width: 1240px; padding: 0 clamp(24px, 4.7vw, 80px); margin: 0 auto; }
 .intro { padding: 53px 0 42px; border-bottom: 1px solid var(--border); scroll-margin-top: 90px; }
 .eyebrow, .section-index, .panel-caption, .meta-label { font-size: 11px; font-weight: 700; letter-spacing: .105em; }
@@ -491,12 +503,22 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mon
 .footer { display: flex; justify-content: space-between; gap: 12px; padding: 28px 0 52px; color: var(--muted); font-size: 12px; }
 .footer a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1200px) { .main-content { padding-inline: 32px; } .intro-count { display: none; } .component-grid { grid-template-columns: 1fr; } .colormap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .preview-panel { border-right: 0; border-bottom: 1px solid var(--border); } .preview-stage { min-height: 250px; } .docs-snippet pre { min-height: 150px; } }
-@media (max-width: 850px) { .layout { display: block; } .docs-sidebar-resize { display: none; } .sidebar { width: auto; position: sticky; top: 68px; z-index: 10; } .sidebar-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; max-height: none; padding: 8px 18px; white-space: nowrap; } .sidebar-overview, .sidebar-lower, .sidebar-label { display: none; } .sidebar-item { width: auto; flex: none; border-radius: 3px; } .doc-section { scroll-margin-top: 145px; } .intro { scroll-margin-top: 145px; } }
 @media (max-width: 850px) {
+    .layout { display: block; }
+    .docs-sidebar-resize { display: none; }
+    .sidebar { width: auto; position: sticky; top: 68px; z-index: 10; }
+    .sidebar-panel { position: static; max-height: none; }
+    .sidebar-filter { margin: 8px 18px 0; }
+    .sidebar-filter input { font-size: 16px; }
+    .sidebar-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; padding: 4px 18px 8px; white-space: nowrap; }
+    .sidebar-overview, .sidebar-lower, .sidebar-label { display: none; }
+    .sidebar-group, .sidebar-inner[data-filtered] .sidebar-lower { display: contents; }
+    .sidebar-inner[data-filtered] .sidebar-overview { display: block; }
+    .sidebar-item { width: auto; flex: none; border-radius: 3px; }
+    .doc-section, .intro { scroll-margin-top: 188px; }
     /* Preview height changes must not shift the page while choosing an item. */
     .main-content { overflow-anchor: none; }
 }
-@media (max-width: 850px) { .sidebar-inner > div:not(.sidebar-lower) { display: contents; } }
 @media (max-width: 670px) { .topbar-inner { padding: 0 17px; gap: 9px; } .wordmark { font-size: 15px; } .version, .top-nav-secondary { display: none; } .top-nav { margin-left: auto; gap: 0; } .github-link { font-size: 0; } .github-link svg:last-child { display: none; } .theme-button { margin-left: 5px; } .main-content { padding: 0 17px; } .intro { padding: 36px 0 32px; } .intro h1 { font-size: 40px; } .intro p { font-size: 15px; } .desktop-break { display: none; } .doc-section { padding: 36px 0; } .section-lead { flex-wrap: wrap; } .colormap-grid, .colormap-fields, .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .contrast-grid { grid-template-columns: 1fr; } .token-detail { grid-template-columns: repeat(2, 1fr); } .component-meta { grid-template-columns: repeat(2, 1fr); } .component-meta > div:last-child { grid-column: 1 / -1; } .usage-columns { grid-template-columns: 1fr; } .usage-columns p { min-height: 0; } .example-frame { height: 590px; } }
 @media (max-width: 670px) {
     :root:is([data-design="glass"], [data-design="spatial"]) .layout { padding-inline: 0; }
@@ -523,6 +545,6 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mon
     .design-mode-trigger strong { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
     .theme-button { grid-column: 3; grid-row: 2; justify-self: end; }
     .sidebar { top: 108px; }
-    .doc-section, .intro { scroll-margin-top: 185px; }
+    .doc-section, .intro { scroll-margin-top: 228px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
