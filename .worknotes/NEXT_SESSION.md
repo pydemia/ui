@@ -1,5 +1,10 @@
 # Component 확장 작업 인계
 
+2026-12-31 Node.js LTS 갱신. Vercel 빌드에 Node.js 26.x를 지정하고
+Verify UI에서 릴리스 이력 검사부터 Node.js 26.15.1을 사용합니다.
+로컬 Node.js 26.15.1에서 릴리스 이력 검사와 단위 테스트를 확인했습니다.
+GitHub Actions 및 Vercel 운영 검증은 배포 변경 이후에 확인합니다.
+
 2026-10-03 Dialog raw 소비자 설치 확인: 83번째 고정 URL을 새 Vite
 소비자에 설치해 Dialog·utils·token·MIT 고지 네 파일, typecheck·
 build, Chromium의 세 크기와 focus 복원을 확인했습니다. production

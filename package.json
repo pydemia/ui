@@ -2,6 +2,9 @@
   "name": "pydemia-ui",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
   "workspaces": [
     "packages/ui",
     "apps/profile-demo",

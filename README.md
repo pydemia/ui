@@ -48,7 +48,7 @@ import { PlusIcon } from "./components/ui/monotone-icons";
 [Monotone 아이콘 시스템](research/monotone-icon-system.md)에 있습니다.
 
 
-Node.js 22 이상이 필요합니다.
+Node.js 26이 필요합니다.
 
 ```bash
 npm ci
